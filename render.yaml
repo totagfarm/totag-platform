@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: clispconnect-api
+    env: docker
+    repo: https://github.com/your-org/totag-platform
+    dockerContext: ./apps/api
+    dockerfilePath: ./apps/api/Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: clispconnect-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: clispconnect-redis
+          property: connectionString
+  - type: web
+    name: clispconnect-web
+    env: docker
+    repo: https://github.com/your-org/totag-platform
+    dockerContext: ./apps/web
+    dockerfilePath: ./apps/web/Dockerfile
+    plan: starter
+
+databases:
+  - name: clispconnect-db
+    plan: starter
