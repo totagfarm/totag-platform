@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: clispconnect-ingress
+  namespace: clispconnect
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  tls:
+    - hosts: ["preview.clispconnect.lr"]
+      secretName: clispconnect-tls
+  rules:
+    - host: preview.clispconnect.lr
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: clispconnect-api
+                port: { number: 8000 }
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: clispconnect-web
+                port: { number: 80 }
